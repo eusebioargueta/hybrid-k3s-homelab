@@ -1,0 +1,19 @@
+name: Validate Kubernetes & Config YAML
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  lint-yaml:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate all YAML files
+        run: |
+          pip install -q pyyaml
+          python3 -c 'import glob, yaml; files = sorted(glob.glob("**/*.y*ml", recursive=True)); [print("OK:", f) or list(yaml.safe_load_all(open(f))) for f in files]'
